@@ -1,0 +1,126 @@
+                                                             
+    scoreUI.textContent=score;
+    coinsUI.textContent=coins;
+}
+
+function drawPlayer(){
+
+    ctx.save();
+
+    ctx.translate(player.x,player.y);
+
+    ctx.fillStyle="#00ffff";
+
+    ctx.beginPath();
+    ctx.moveTo(25,0);
+    ctx.lineTo(50,70);
+    ctx.lineTo(25,55);
+    ctx.lineTo(0,70);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+}
+
+function draw(){
+
+    ctx.clearRect(0,0,
+        canvas.width,
+        canvas.height);
+
+    drawPlayer();
+
+    ctx.fillStyle="yellow";
+
+    bullets.forEach(b=>{
+
+        ctx.fillRect(
+            b.x,
+            b.y,
+            b.width,
+            b.height
+        );
+    });
+
+    ctx.fillStyle="red";
+
+    enemies.forEach(e=>{
+
+        ctx.fillRect(
+            e.x,
+            e.y,
+            e.width,
+            e.height
+        );
+    });
+
+    if(boss){
+
+        ctx.fillStyle="purple";
+
+        ctx.fillRect(
+            boss.x,
+            boss.y,
+            boss.width,
+            boss.height
+        );
+
+        ctx.fillStyle="red";
+
+        ctx.fillRect(
+            200,
+            20,
+            600,
+            20
+        );
+
+        ctx.fillStyle="lime";
+
+        ctx.fillRect(
+            200,
+            20,
+            600*(boss.hp/boss.maxHp),
+            20
+        );
+    }
+
+    ctx.fillStyle="orange";
+
+    bossBullets.forEach(b=>{
+
+        ctx.fillRect(
+            b.x,
+            b.y,
+            b.width,
+            b.height
+        );
+    });
+
+    if(gameOver){
+
+        ctx.fillStyle="white";
+
+        ctx.font="80px Arial";
+
+        ctx.fillText(
+            "GAME OVER",
+            canvas.width/2-220,
+            canvas.height/2
+        );
+    }
+}
+
+function loop(){
+
+    update();
+    draw();
+
+    requestAnimationFrame(loop);
+}
+
+loop();
+
+</script>
+
+</body>
+</html>
